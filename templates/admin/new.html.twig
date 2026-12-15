@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouveau restaurant{% endblock %}
+{% block body %}
+<div class="card form-narrow">
+    <h1>Nouveau restaurant</h1>
+    <p class="muted">Crée l'établissement et le compte de son restaurateur. Un restaurateur ne gère qu'un seul restaurant.</p>
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn--block">Créer le restaurant</button>
+    {{ form_end(form) }}
+    <p class="center"><a href="{{ path('admin_restaurants') }}">Annuler</a></p>
+</div>
+{% endblock %}

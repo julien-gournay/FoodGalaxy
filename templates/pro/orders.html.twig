@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commandes{% endblock %}
+{% block body %}
+{% include 'pro/_nav.html.twig' %}
+
+<div class="split {{ detailOnMobile ? 'split--detail' : 'split--list' }}">
+    <aside class="split__list">
+        <div class="tabs" role="tablist">
+            {% for key, t in tabs %}
+                <a href="{{ path('pro_orders', {tab: key}) }}" class="tabs__tab {{ tab == key ? 'is-on' }}" role="tab">{{ t.label }}<span class="tabs__n {{ key == 'new' and counts[key] ? 'is-hot' }}">{{ counts[key] }}</span></a>
+            {% endfor %}
+        </div>
+
+        {% if orders is empty %}
+            <div class="card empty"><h3>Rien ici pour le moment</h3><p class="muted">{{ tab == 'new' ? 'Les nouvelles commandes apparaîtront ici.' : 'Aucune commande dans cette vue.' }}</p></div>
+        {% else %}
+            <div class="olist">
+                {% for o in orders %}
+                    <a class="oitem {{ selected and selected.id == o.id ? 'is-on' }}" href="{{ path('pro_order_show', {id: o.id}) }}">
+                        <div class="oitem__top"><b>n°{{ o.id }}</b><span class="status status--{{ o.status.tone }}">{{ o.status.label }}</span></div>
+                        <div class="oitem__who">{{ o.customer.fullName }}</div>
+                        <div class="oitem__bot"><span class="meta">{{ o.createdAt|date('d/m H:i') }} · {{ o.lines|length }} article{{ o.lines|length > 1 ? 's' }}</span><span class="price">{{ o.totalCents|price }}</span></div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </aside>
+
+    <section class="split__detail">
+        {% if selected %}
+            <a class="backlink" href="{{ path('pro_orders', {tab: tab}) }}">← Toutes les commandes</a>
+            {% include 'pro/_order_detail.html.twig' with {order: selected} %}
+        {% else %}
+            <div class="card empty"><h3>Aucune commande sélectionnée</h3><p class="muted">Choisis une commande dans la liste pour voir son détail.</p></div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

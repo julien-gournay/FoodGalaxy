@@ -1,23 +1,119 @@
+{% import '_icons.html.twig' as ic %}
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f3fc">
+    <title>{% block title %}FoodGalaxy{% endblock %} · FoodGalaxy</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2710%27 fill=%27%237c5cff%27/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
 
-        {% block javascripts %}
-        {% endblock %}
+<header class="topbar">
+    <div class="wrap topbar__in">
+        <a class="logo" href="{{ path('app_home') }}"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="16" cy="16" r="8" fill="url(#lg)"/><ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="url(#lg)" stroke-width="1.8" transform="rotate(-24 16 16)"/></svg><span>Food<b>Galaxy</b></span></a>
+        <nav class="topnav" aria-label="Navigation principale">
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin_restaurants') }}">Restaurants</a>
+            {% elseif is_granted('ROLE_RESTAURATEUR') %}
+            {% else %}
+                <a href="{{ path('app_home') }}">Restaurants</a>
+                {% if is_granted('ROLE_CUSTOMER') %}<a href="{{ path('order_history') }}">Mes commandes</a>{% endif %}
+                <a href="{{ path('cart_show') }}" class="topnav__cart">{{ ic.icon('cart') }} Panier{% if cart_count() %}<span class="badge">{{ cart_count() }}</span>{% endif %}</a>
+            {% endif %}
+            {% if app.user %}
+                <span class="topnav__user">{{ app.user.firstName }}</span>
+                <a class="btn btn--small btn--ghost" href="{{ path('app_logout') }}">Quitter</a>
+            {% else %}
+                <a class="btn btn--small btn--ghost" href="{{ path('app_login') }}">Connexion</a>
+                <a class="btn btn--small" href="{{ path('app_register') }}">Créer un compte</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+<div class="toasts" id="toasts" aria-live="polite">
+    {% for type, messages in app.flashes %}{% for message in messages %}
+        <div class="toast toast--{{ type }}" role="status"{{ type == 'error' ? ' data-keep="7000"' }}><span class="toast__dot"></span><span class="toast__msg">{{ message }}</span><button class="toast__x" type="button" aria-label="Fermer">×</button></div>
+    {% endfor %}{% endfor %}
+</div>
+
+<main class="wrap main">
+    {% block body %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="wrap">FoodGalaxy · la livraison qui respecte enfin les restaurateurs · Lyon 7e</div>
+</footer>
+
+{# Barre panier flottante (comme sur les apps de livraison) #}
+{% if cart_count() and not is_granted('ROLE_ADMIN') and not is_granted('ROLE_RESTAURATEUR') and not (app.current_route starts with 'cart_') %}
+    <a class="cartbar" href="{{ path('cart_show') }}"><span class="cartbar__n">{{ cart_count() }}</span><span>Voir le panier</span><b>{{ cart_total()|price }}</b></a>
+{% endif %}
+
+{# Navigation mobile (barre du bas) #}
+<nav class="tabbar" aria-label="Navigation mobile">
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('admin_restaurants') }}" class="{{ app.current_route starts with 'admin_restaurants' ? 'is-on' }}"><span>{{ ic.icon('home') }}</span>Restos</a>
+        <a href="{{ path('admin_restaurant_new') }}"><span>{{ ic.icon('plus') }}</span>Ajouter</a>
+        <a href="{{ path('app_logout') }}"><span>{{ ic.icon('out') }}</span>Quitter</a>
+    {% elseif is_granted('ROLE_RESTAURATEUR') %}
+        <a href="{{ path('pro_dashboard') }}" class="{{ app.current_route == 'pro_dashboard' ? 'is-on' }}"><span>{{ ic.icon('store') }}</span>Résumé</a>
+        <a href="{{ path('pro_orders') }}" class="{{ app.current_route starts with 'pro_order' ? 'is-on' }}"><span>{{ ic.icon('receipt') }}{% if pending_orders() %}<i class="badge" data-pending-badge>{{ pending_orders() }}</i>{% endif %}</span>Commandes</a>
+        <a href="{{ path('pro_products') }}" class="{{ app.current_route starts with 'pro_product' ? 'is-on' }}"><span>{{ ic.icon('book') }}</span>Carte</a>
+        <a href="{{ path('app_logout') }}"><span>{{ ic.icon('out') }}</span>Quitter</a>
+    {% else %}
+        <a href="{{ path('app_home') }}" class="{{ app.current_route in ['app_home', 'app_restaurant'] ? 'is-on' }}"><span>{{ ic.icon('home') }}</span>Restos</a>
+        <a href="{{ path('cart_show') }}" class="{{ app.current_route starts with 'cart_' ? 'is-on' }}"><span>{{ ic.icon('cart') }}{% if cart_count() %}<i class="badge">{{ cart_count() }}</i>{% endif %}</span>Panier</a>
+        {% if app.user %}
+            <a href="{{ path('order_history') }}" class="{{ app.current_route starts with 'order_' ? 'is-on' }}"><span>{{ ic.icon('receipt') }}</span>Commandes</a>
+            <a href="{{ path('app_logout') }}"><span>{{ ic.icon('out') }}</span>Quitter</a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="{{ app.current_route in ['app_login', 'app_register'] ? 'is-on' }}"><span>{{ ic.icon('user') }}</span>Connexion</a>
         {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    {% endif %}
+</nav>
+<script>
+(function () {
+    var box = document.getElementById('toasts');
+    function dismiss(t) { t.classList.add('is-out'); setTimeout(function () { t.remove(); }, 220); }
+    function arm(t) {
+        var timer = setTimeout(function () { dismiss(t); }, parseInt(t.dataset.keep || '4200', 10));
+        t.addEventListener('mouseenter', function () { clearTimeout(timer); });
+        t.querySelector('.toast__x').addEventListener('click', function () { dismiss(t); });
+    }
+    box.querySelectorAll('.toast').forEach(arm);
+    window.toast = function (msg, type, href) {
+        var t = document.createElement('div');
+        t.className = 'toast toast--' + (type || 'success');
+        t.setAttribute('role', 'status');
+        t.innerHTML = '<span class="toast__dot"></span><span class="toast__msg"></span><button class="toast__x" type="button" aria-label="Fermer">×</button>';
+        var m = t.querySelector('.toast__msg');
+        if (href) { var a = document.createElement('a'); a.href = href; a.textContent = msg; m.appendChild(a); } else { m.textContent = msg; }
+        box.appendChild(t); arm(t);
+    };
+{% if is_granted('ROLE_RESTAURATEUR') %}
+    // Nouvelles commandes : on vérifie toutes les 20 s et on prévient le restaurateur.
+    var last = {{ pending_orders() }};
+    setInterval(function () {
+        if (document.hidden) return;
+        fetch('{{ path('pro_orders_counter') }}', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d) return;
+                document.querySelectorAll('[data-pending-badge]').forEach(function (b) { b.textContent = d.pending; b.hidden = d.pending === 0; });
+                if (d.pending > last) { window.toast('Nouvelle commande reçue', 'success', '{{ path('pro_orders') }}'); }
+                last = d.pending;
+            }).catch(function () {});
+    }, 20000);
+{% endif %}
+})();
+</script>
+</body>
 </html>

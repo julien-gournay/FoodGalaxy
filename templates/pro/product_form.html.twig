@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ product.id ? 'Modifier' : 'Nouveau' }} produit{% endblock %}
+{% block body %}
+{% include 'pro/_nav.html.twig' %}
+<div class="card form-narrow">
+    <h1>{{ product.id ? 'Modifier le produit' : ' Nouveau produit' }}</h1>
+    {% if product.id %}<p class="muted">Un changement de prix n'affecte pas les commandes déjà passées.</p>{% endif %}
+    {% if product.image %}<img class="preview" src="{{ asset('img/' ~ product.image) }}" alt="Photo actuelle">{% endif %}
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn--block">Enregistrer</button>
+    {{ form_end(form) }}
+    <p class="center"><a href="{{ path('pro_products') }}">Annuler</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Réglages{% endblock %}
+{% block body %}
+{% include 'pro/_nav.html.twig' %}
+<div class="card form-narrow">
+    <h1>Réglages</h1>
+    <img class="preview" src="{{ asset('img/' ~ restaurant.coverPhoto) }}" alt="Photo de couverture actuelle">
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn--block">Enregistrer</button>
+    {{ form_end(form) }}
+    <p class="meta">Le minimum de commande est vérifié sur le total du panier : un client ne peut pas valider en dessous.</p>
+</div>
+{% endblock %}

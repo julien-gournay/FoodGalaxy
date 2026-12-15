@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon panier{% endblock %}
+{% block body %}
+<h1 class="light">Mon panier</h1>
+{% if items is empty %}
+    <div class="card empty"><h2>Ton panier flotte dans le vide</h2><p class="muted">Ajoute quelques plats pour le remplir.</p><a class="btn" href="{{ path('app_home') }}">Voir les restaurants</a></div>
+{% else %}
+    {% set minimum = restaurant.minimumOrderCents %}
+    {% set missing = minimum - total %}
+    <div class="card">
+        <div class="row"><h3>{{ restaurant.emoji }} {{ restaurant.name }}</h3>
+            {% if restaurant.isOpenAt(date()) %}<span class="tag tag--ok">Ouvert</span>{% else %}<span class="tag tag--off">Fermé</span>{% endif %}
+        </div>
+        {% for i in items %}
+            <div class="line">
+                <div class="line__name"><b>{{ i.product.name }}</b>{% if not i.product.available %} <span class="tag tag--off">Indisponible</span>{% endif %}<div class="meta">{{ i.product.priceCents|price }} l'unité</div></div>
+                <form method="post" action="{{ path('cart_quantity', {id: i.product.id}) }}" class="qty">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                    <input type="number" name="quantity" value="{{ i.quantity }}" min="0" max="99" aria-label="Quantité">
+                    <button class="btn btn--small btn--ghost" title="Mettre à jour">OK</button>
+                </form>
+                <span class="price">{{ (i.product.priceCents * i.quantity)|price }}</span>
+            </div>
+        {% endfor %}
+        <div class="total"><span>Total</span><span>{{ total|price }}</span></div>
+
+        {% if missing > 0 %}
+            <div class="progress" aria-hidden="true"><i style="width: {{ min(100, (total * 100 / minimum)|round) }}%"></i></div>
+            <p class="flash flash--error">Minimum de commande : {{ minimum|price }}. Il te manque {{ missing|price }}</p>
+        {% endif %}
+        {% if not restaurant.isOpenAt(date()) %}<p class="flash flash--error">Ce restaurant est fermé : tu ne peux pas commander pour l'instant.</p>{% endif %}
+
+        <div class="actions" style="margin-top:14px">
+            {% if app.user and is_granted('ROLE_CUSTOMER') %}
+                <form method="post" action="{{ path('order_validate') }}" class="inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                    <textarea name="note" class="cart-note" maxlength="255" rows="2" placeholder="Instructions pour le restaurant (allergies, étage, code…)" aria-label="Instructions"></textarea>
+                    <button class="btn btn--teal" {{ (missing > 0 or not restaurant.isOpenAt(date())) ? 'disabled' }}>Valider la commande</button>
+                </form>
+            {% elseif app.user %}
+                <p class="muted">Seuls les comptes clients peuvent commander.</p>
+            {% else %}
+                <a class="btn btn--teal" href="{{ path('app_login', {next: 'cart'}) }}">Me connecter pour commander</a>
+                <a class="btn btn--ghost" href="{{ path('app_register') }}">Créer un compte</a>
+            {% endif %}
+            <a class="btn btn--ghost" href="{{ path('app_restaurant', {id: restaurant.id}) }}">Ajouter des plats</a>
+            <form method="post" action="{{ path('cart_clear') }}" class="inline"><input type="hidden" name="_token" value="{{ csrf_token('cart') }}"><button class="btn btn--small btn--danger">Vider</button></form>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

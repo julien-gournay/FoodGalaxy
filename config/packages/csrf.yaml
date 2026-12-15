@@ -1,0 +1,4 @@
+# Protection CSRF classique (jeton stocké en session). Le mode « stateless » du recipe
+# exige un script JavaScript (Stimulus) pour remplacer le jeton : on ne l'utilise pas.
+framework:
+    csrf_protection: true

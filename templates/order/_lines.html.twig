@@ -1,0 +1,8 @@
+{# Les prix affichés sont ceux du jour de la commande (R-16). #}
+{% for l in order.lines %}
+    <div class="line">
+        <div class="line__name"><b>{{ l.quantity }} × {{ l.productName }}</b><div class="meta">{{ l.unitPriceCents|price }} l'unité · {{ l.orderedAt|date('d/m/Y') }}</div></div>
+        <span class="price">{{ l.subtotalCents|price }}</span>
+    </div>
+{% endfor %}
+<div class="total"><span>Total</span><span>{{ order.totalCents|price }}</span></div>

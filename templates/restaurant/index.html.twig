@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as ic %}
+{% block title %}Restaurants ouverts{% endblock %}
+{% block body %}
+{% set slides = [{
+    kicker: 'FoodGalaxy · Lyon 7e',
+    title: 'Les restos de ta galaxie, livrés chez toi.',
+    text: 'Des restaurants indépendants, des prix clairs, zéro mauvaise surprise.',
+    photo: 'photos/burger.jpg', link: path('app_home') ~ '#restaurants', cta: 'Voir les restos'
+}] %}
+{% for r in restaurants|slice(0, 2) %}
+    {% set slides = slides|merge([{
+        kicker: r.cuisineType, title: r.name ~ ' est ouvert.',
+        text: 'Commande dès ' ~ r.minimumOrderCents|price ~ ' · ' ~ r.address,
+        photo: r.coverPhoto, link: path('app_restaurant', {id: r.id}), cta: 'Voir la carte'
+    }]) %}
+{% endfor %}
+
+<section class="banner bleed" aria-label="À la une">
+    <div class="banner__top"><span class="locpill">{{ ic.icon('pin') }} Lyon 7e</span></div>
+    <div class="banner__track" id="slides">
+        {% for s in slides %}
+            <div class="slide">
+                <div class="slide__txt">
+                    <span class="slide__kicker">{{ s.kicker }}</span>
+                    <h1>{{ s.title }}</h1>
+                    <p>{{ s.text }}</p>
+                    <a class="btn btn--white btn--small" href="{{ s.link }}">{{ s.cta }}</a>
+                </div>
+                <img class="slide__img" src="{{ asset('img/' ~ s.photo) }}" alt="" {{ loop.first ? '' : 'loading="lazy"' }}>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="dots" id="dots">{% for s in slides %}<i class="{{ loop.first ? 'on' }}"></i>{% endfor %}</div>
+</section>
+
+<label class="search">
+    {{ ic.icon('search') }}
+    <input type="search" id="q" placeholder="Rechercher un restaurant" autocomplete="off" aria-label="Rechercher">
+</label>
+
+<div class="cats" aria-label="Filtrer par cuisine">
+    <a class="cat {{ not current ? 'is-on' }}" href="{{ path('app_home') }}">
+        <span class="cat__img cat__img--all">{{ ic.icon('grid') }}</span><span>Tout</span>
+    </a>
+    {% for name, emoji in cuisines %}
+        <a class="cat {{ current == name ? 'is-on' }}" href="{{ path('app_home', {cuisine: name}) }}">
+            <img class="cat__img" src="{{ asset('img/' ~ cuisine_photo(name)) }}" alt="" loading="lazy"><span>{{ name }}</span>
+        </a>
+    {% endfor %}
+</div>
+
+{% if reorder and not current %}
+<section class="block bleed">
+    <div class="sec-head"><div><h2>Commander à nouveau</h2></div></div>
+    <div class="hscroll hscroll--rows">
+        {% for o in reorder %}
+            {% set days = ((date().timestamp - o.createdAt.timestamp) / 86400)|round(0, 'floor') %}
+            <a class="rrow rrow--card" href="{{ path('app_restaurant', {id: o.restaurant.id}) }}">
+                <img class="rrow__img" src="{{ asset('img/' ~ o.restaurant.coverPhoto) }}" alt="" loading="lazy">
+                <div class="rrow__body">
+                    <h3>{{ o.restaurant.name }}</h3>
+                    <div class="meta">{{ o.lines|length }} article{{ o.lines|length > 1 ? 's' }} · {{ days < 1 ? "aujourd'hui" : 'il y a ' ~ days ~ ' j' }}</div>
+                    <span class="deal">Revoir la carte</span>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if restaurants is empty %}
+    <section class="block bleed"><div class="empty"><h2>Aucun restaurant ouvert ici</h2><p class="muted">Les restaurants sont peut-être en pause. Reviens vite !</p></div></section>
+{% else %}
+    <section class="block bleed" id="restaurants">
+        <div class="sec-head">
+            <div><h2>{{ current ? current : 'À la une' }}</h2><p class="muted">Ouverts en ce moment</p></div>
+            {% if current %}<a href="{{ path('app_home') }}">Voir tout</a>{% endif %}
+        </div>
+        <div class="hscroll" id="results">
+            {% for r in restaurants %}
+                <a class="rcard" href="{{ path('app_restaurant', {id: r.id}) }}" data-search="{{ (r.name ~ ' ' ~ r.cuisineType ~ ' ' ~ r.address)|lower }}">
+                    <div class="rcard__img">
+                        <img src="{{ asset('img/' ~ r.coverPhoto) }}" alt="" loading="lazy">
+                        <span class="rcard__badge">Ouvert</span>
+                    </div>
+                    <div class="rcard__body">
+                        <div class="rcard__row"><h3>{{ r.name }}</h3><span class="minpill">Min. {{ r.minimumOrderCents|price }}</span></div>
+                        <div class="meta">{{ r.cuisineType }} · {{ r.address }}</div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+        <p class="muted center" id="none" hidden>Aucun restaurant ne correspond à ta recherche.</p>
+    </section>
+
+    <section class="block bleed">
+        <div class="sec-head"><div><h2>Tous les restaurants</h2><p class="muted">Sélectionnés avec soin dans ton quartier</p></div></div>
+        <div class="rows" id="rows">
+            {% for r in restaurants %}
+                <a class="rrow" href="{{ path('app_restaurant', {id: r.id}) }}" data-search="{{ (r.name ~ ' ' ~ r.cuisineType ~ ' ' ~ r.address)|lower }}">
+                    <img class="rrow__img" src="{{ asset('img/' ~ r.coverPhoto) }}" alt="" loading="lazy">
+                    <div class="rrow__body">
+                        <h3>{{ r.name }}</h3>
+                        <div class="meta">{{ r.cuisineType }} · minimum {{ r.minimumOrderCents|price }}</div>
+                        <div class="meta">{{ r.address }}</div>
+                    </div>
+                    <span class="rrow__chip">{{ r.minimumOrderCents|price }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+<script>
+    (function () {
+        // recherche instantanée
+        var q = document.getElementById('q'), items = document.querySelectorAll('#results .rcard, #rows .rrow'), none = document.getElementById('none');
+        q.addEventListener('input', function () {
+            var t = q.value.trim().toLowerCase(), n = 0;
+            items.forEach(function (c) { var ok = c.dataset.search.indexOf(t) !== -1; c.hidden = !ok; if (ok && c.classList.contains('rcard')) n++; });
+            if (none) none.hidden = n > 0;
+        });
+        // points de la bannière
+        var track = document.getElementById('slides'), dots = document.querySelectorAll('#dots i');
+        if (track) {
+            track.addEventListener('scroll', function () {
+                var i = Math.round(track.scrollLeft / track.clientWidth);
+                dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+            }, { passive: true });
+            var cur = 0;
+            setInterval(function () {
+                if (document.hidden || dots.length < 2) return;
+                cur = (cur + 1) % dots.length;
+                track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' });
+            }, 6000);
+        }
+    })();
+</script>
+{% endblock %}

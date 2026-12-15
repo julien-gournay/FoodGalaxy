@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+{% block title %}Horaires{% endblock %}
+{% block body %}
+{% include 'pro/_nav.html.twig' %}
+<div class="card form-narrow" style="max-width:720px">
+    <h1>Horaires d'ouverture</h1>
+    <p class="muted">Jusqu'à deux créneaux par jour (midi et soir). Hors de ces horaires, ton restaurant n'apparaît pas aux clients, même si l'interrupteur est sur « ouvert ». Laisse un jour vide pour le fermer. Sans aucun horaire, seul l'interrupteur compte.</p>
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('pro') }}">
+        <div class="hours">
+            {% for day, row in rows %}
+                <div class="hours__row {{ errors[day] is defined ? 'has-error' }}">
+                    <span class="hours__day">{{ row.label }}</span>
+                    <div class="hours__slots">
+                        {% for i in 0..1 %}
+                            {% set slot = row.slots[i] %}
+                            <span class="hours__slot">
+                                <input type="time" name="hours[{{ day }}][{{ i }}][opens]" value="{{ slot ? slot.opensAt }}" aria-label="{{ row.label }} ouverture {{ i + 1 }}">
+                                <span>–</span>
+                                <input type="time" name="hours[{{ day }}][{{ i }}][closes]" value="{{ slot ? slot.closesAt }}" aria-label="{{ row.label }} fermeture {{ i + 1 }}">
+                            </span>
+                        {% endfor %}
+                    </div>
+                    {% if errors[day] is defined %}<div class="hours__err">{{ errors[day] }}</div>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <button class="btn btn--block">Enregistrer les horaires</button>
+    </form>
+</div>
+{% endblock %}

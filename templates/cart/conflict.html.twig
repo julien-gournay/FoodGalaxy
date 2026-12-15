@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Changer de restaurant ?{% endblock %}
+{% block body %}
+<div class="card form-narrow center">
+    <img class="thumb thumb--big" style="margin:0 auto 12px;display:block" src="{{ asset('img/' ~ current.coverPhoto) }}" alt="">
+    <h1>Un seul restaurant à la fois</h1>
+    <p>Ton panier contient déjà des produits de <b>{{ current.name }}</b>.<br>
+       Veux-tu le vider pour commander « {{ product.name }} » chez <b>{{ product.restaurant.name }}</b> ?</p>
+    <div class="actions" style="justify-content:center">
+        <form method="post" action="{{ path('cart_replace', {id: product.id}) }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+            <button class="btn">Oui, vider le panier</button>
+        </form>
+        <a class="btn btn--ghost" href="{{ path('app_restaurant', {id: product.restaurant.id}) }}">Non, garder mon panier</a>
+    </div>
+</div>
+{% endblock %}

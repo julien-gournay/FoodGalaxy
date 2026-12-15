@@ -1,0 +1,11 @@
+{# Frise de suivi d'une commande (client et restaurateur). Variable : order #}
+{% set step = order.status.step %}
+{% if step is null %}
+    <div class="refused">Cette commande a été refusée par le restaurant.</div>
+{% else %}
+    <ol class="timeline" aria-label="Suivi de la commande">
+        {% for label in ['Reçue', 'En préparation', 'Prête', 'Terminée'] %}
+            <li class="{{ loop.index0 < step ? 'is-done' }} {{ loop.index0 == step ? 'is-now' }}"><span class="timeline__dot"></span><span class="timeline__label">{{ label }}</span></li>
+        {% endfor %}
+    </ol>
+{% endif %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créer un compte{% endblock %}
+{% block body %}
+<div class="card form-narrow">
+    <h1>Rejoins la galaxie</h1>
+    <p class="muted">Un compte est nécessaire pour valider une commande.</p>
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn--block">Créer mon compte</button>
+    {{ form_end(form) }}
+    <p class="center">Déjà inscrit ? <a href="{{ path('app_login') }}">Connexion</a></p>
+</div>
+{% endblock %}

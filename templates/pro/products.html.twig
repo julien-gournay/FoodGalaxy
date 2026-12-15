@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Ma carte{% endblock %}
+{% block body %}
+{% include 'pro/_nav.html.twig' %}
+<div class="row" style="margin-bottom:12px"><h1 class="light" style="margin:0">Ma carte</h1><a class="btn btn--pink" href="{{ path('pro_product_new') }}">Nouveau produit</a></div>
+{% if restaurant.products is empty %}<div class="card empty"><p>Ta carte est vide. Ajoute ton premier produit !</p></div>{% endif %}
+<div class="list">
+{% for p in restaurant.products|sort((a, b) => a.category.value <=> b.category.value) %}
+    <div class="card row" style="{{ p.available ? '' : 'opacity:.7' }}">
+        {% if p.image %}<img class="thumb" src="{{ asset('img/' ~ p.image) }}" alt="">{% endif %}
+        <div style="flex:1 1 220px">
+            <h3>{{ p.name }}</h3>
+            <span class="tag">{{ p.category.value }}</span>
+            {% if not p.available %}<span class="tag tag--off">En rupture · masqué</span>{% endif %}
+            <div class="meta">{{ p.description }}</div>
+        </div>
+        <span class="price">{{ p.priceCents|price }}</span>
+        <div class="actions">
+            <a class="btn btn--small btn--ghost" href="{{ path('pro_product_edit', {id: p.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('pro_product_toggle', {id: p.id}) }}" class="inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('pro') }}">
+                <button class="btn btn--small {{ p.available ? 'btn--danger' : 'btn--teal' }}">{{ p.available ? 'Masquer (rupture)' : 'Réafficher' }}</button>
+            </form>
+        </div>
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

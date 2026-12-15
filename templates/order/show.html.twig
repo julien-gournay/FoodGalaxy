@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commande n°{{ order.id }}{% endblock %}
+{% block body %}
+<div class="card form-narrow" style="max-width:640px">
+    <div class="row">
+        <div><h1 style="margin:0">Commande n°{{ order.id }}</h1>
+        <p class="muted" style="margin:4px 0 0">{{ order.restaurant.name }} · {{ order.createdAt|date('d/m/Y à H:i') }}</p></div>
+        <span class="status status--{{ order.status.tone }} status--lg">{{ order.status.customerLabel }}</span>
+    </div>
+    {% include 'order/_timeline.html.twig' %}
+    {% if order.status.value == 'preparing' and order.estimatedReadyAt %}
+        <p class="eta">Le restaurant prépare ta commande : prête vers <b>{{ order.estimatedReadyAt|date('H:i') }}</b>.</p>
+    {% elseif order.status.value == 'pending' %}
+        <p class="eta">Ta commande a bien été envoyée. Le restaurant doit la confirmer.</p>
+    {% elseif order.status.value == 'ready' %}
+        <p class="eta">Ta commande est prête !</p>
+    {% endif %}
+    {% if order.note %}<h3 class="odetail__title">Tes instructions</h3><div class="note">{{ order.note }}</div>{% endif %}
+    {% include 'order/_lines.html.twig' %}
+    <p class="center" style="margin-bottom:0"><a class="btn btn--ghost" href="{{ path('order_history') }}">← Mes commandes</a></p>
+</div>
+{% endblock %}

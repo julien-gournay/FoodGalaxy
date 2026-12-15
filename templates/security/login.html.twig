@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion{% endblock %}
+{% block body %}
+<div class="card form-narrow">
+    <h1>Connexion</h1>
+    {% if error %}<div class="flash flash--error">E-mail ou mot de passe incorrect.</div>{% endif %}
+    <form method="post">
+        <div><label for="email">E-mail</label><input type="email" id="email" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus></div>
+        <div><label for="pwd">Mot de passe</label><input type="password" id="pwd" name="_password" autocomplete="current-password" required></div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        {% if app.request.query.get('next') == 'cart' %}<input type="hidden" name="_target_path" value="{{ path('cart_show') }}">{% endif %}
+        <button class="btn btn--block">Se connecter</button>
+    </form>
+    <p class="center">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscris-toi</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{# Sous-navigation de l'espace restaurateur #}
+{% import '_icons.html.twig' as ic %}
+{% set r = app.current_route %}
+<nav class="pronav" aria-label="Espace restaurateur">
+    <a href="{{ path('pro_dashboard') }}" class="{{ r == 'pro_dashboard' ? 'is-on' }}">Tableau de bord</a>
+    <a href="{{ path('pro_orders') }}" class="{{ r starts with 'pro_order' ? 'is-on' }}">Commandes{% if pending_orders() %}<span class="badge" data-pending-badge>{{ pending_orders() }}</span>{% endif %}</a>
+    <a href="{{ path('pro_products') }}" class="{{ r starts with 'pro_product' ? 'is-on' }}">Ma carte</a>
+    <a href="{{ path('pro_hours') }}" class="{{ r == 'pro_hours' ? 'is-on' }}">Horaires</a>
+    <a href="{{ path('pro_settings') }}" class="{{ r == 'pro_settings' ? 'is-on' }}">Réglages</a>
+</nav>

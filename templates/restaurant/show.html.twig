@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+{% import '_icons.html.twig' as ic %}
+{% block title %}{{ restaurant.name }}{% endblock %}
+{% block body %}
+<div class="cover" style="background-image:url('{{ asset('img/' ~ restaurant.coverPhoto) }}')">
+    <a class="cover__back" href="{{ path('app_home') }}" aria-label="Retour aux restaurants">{{ ic.icon('back') }}</a>
+</div>
+
+<div class="rinfo card">
+    <h1>{{ restaurant.name }}</h1>
+    <div class="meta">{{ restaurant.cuisineType }} · {{ restaurant.address }}</div>
+    <div class="pills">
+        <span class="pill pill--ok">Ouvert{{ slot ? ' · jusqu’à ' ~ slot.closesAt }}</span>
+        <span class="pill">Minimum {{ restaurant.minimumOrderCents|price }}</span>
+        <span class="pill">Livraison à domicile</span>
+    </div>
+    {% if restaurant.hasSchedule %}
+        {% set days = ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'] %}
+        <details class="hours-view">
+            <summary>Horaires d'ouverture</summary>
+            <dl>
+                {% for day, slots in restaurant.hoursByDay %}
+                    <div class="{{ day == date().format('N') ? 'is-today' }}"><dt>{{ days[day] }}</dt><dd>{% if slots is empty %}Fermé{% else %}{% for s in slots %}{{ s.opensAt }} – {{ s.closesAt }}{{ not loop.last ? ' · ' }}{% endfor %}{% endif %}</dd></div>
+                {% endfor %}
+            </dl>
+        </details>
+    {% endif %}
+</div>
+
+{% if menu is empty %}
+    <div class="card empty"><h2>La carte est vide pour le moment</h2></div>
+{% else %}
+    <nav class="menunav" aria-label="Rubriques">
+        {% for rubrique, products in menu %}<a href="#r-{{ loop.index }}">{{ rubrique }}</a>{% endfor %}
+    </nav>
+{% endif %}
+
+{% for rubrique, products in menu %}
+    <h2 class="rubrique" id="r-{{ loop.index }}">{{ rubrique }}</h2>
+    <div class="grid grid--2">
+        {% for p in products %}
+            <article class="dish">
+                <div class="dish__txt">
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.description }}</p>
+                    <span class="price">{{ p.priceCents|price }}</span>
+                </div>
+                <div class="dish__media">
+                    {% if p.image %}
+                        <img src="{{ asset('img/' ~ p.image) }}" alt="{{ p.name }}" loading="lazy">
+                    {% else %}
+                        <span class="dish__ph">{{ p.category.emoji }}</span>
+                    {% endif %}
+                    <form method="post" action="{{ path('cart_add', {id: p.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+                        <button class="dish__add" name="add" value="Ajouter" aria-label="Ajouter {{ p.name }} au panier">{{ ic.icon('plus') }}</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes commandes{% endblock %}
+{% block body %}
+<h1 class="light">Mes commandes</h1>
+{% if orders is empty %}
+    <div class="card empty"><p>Tu n'as pas encore commandé.</p><a class="btn" href="{{ path('app_home') }}">Explorer les restaurants</a></div>
+{% endif %}
+<div class="list">
+{% for o in orders %}
+    <a class="card resto" href="{{ path('order_show', {id: o.id}) }}">
+        <img class="thumb" src="{{ asset('img/' ~ o.restaurant.coverPhoto) }}" alt="">
+        <div style="flex:1">
+            <h3>{{ o.restaurant.name }}</h3>
+            <div class="meta">{{ o.createdAt|date('d/m/Y à H:i') }} · {{ o.lines|length }} ligne(s)</div>
+        </div>
+        <div class="right"><span class="status status--{{ o.status.tone }}">{{ o.status.customerLabel }}</span><span class="price">{{ o.totalCents|price }}</span></div>
+    </a>
+{% endfor %}
+</div>
+{% endblock %}

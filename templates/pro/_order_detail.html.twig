@@ -1,0 +1,75 @@
+{# Détail d'une commande + actions (variable : order) #}
+{% set st = order.status %}
+<article class="card odetail">
+    <header class="odetail__head">
+        <div>
+            <h2>Commande n°{{ order.id }}</h2>
+            <div class="meta">Reçue le {{ order.createdAt|date('d/m/Y à H:i') }}</div>
+        </div>
+        <span class="status status--{{ st.tone }} status--lg">{{ st.label }}</span>
+    </header>
+
+    {% include 'order/_timeline.html.twig' %}
+
+    {% if st.value == 'preparing' and order.estimatedReadyAt %}
+        <p class="eta">Prête vers <b>{{ order.estimatedReadyAt|date('H:i') }}</b> ({{ order.prepMinutes }} min annoncées au client)</p>
+    {% endif %}
+
+    <div class="odetail__cols">
+        <section>
+            <h3 class="odetail__title">Client</h3>
+            <div class="who">
+                <b>{{ order.customer.fullName }}</b>
+                <div>{{ order.customer.address }}</div>
+                <a href="mailto:{{ order.customer.email }}">{{ order.customer.email }}</a>
+            </div>
+            {% if order.note %}
+                <h3 class="odetail__title">Instructions du client</h3>
+                <div class="note">{{ order.note }}</div>
+            {% endif %}
+        </section>
+
+        <section>
+            <h3 class="odetail__title">Articles</h3>
+            {% for l in order.lines %}
+                <div class="oline"><span class="oline__qty">{{ l.quantity }}×</span><span class="oline__name">{{ l.productName }}<small>{{ l.unitPriceCents|price }}</small></span><span class="price">{{ l.subtotalCents|price }}</span></div>
+            {% endfor %}
+            <div class="total"><span>Total</span><span>{{ order.totalCents|price }}</span></div>
+            <p class="meta">Prix figés au moment de la commande.</p>
+        </section>
+    </div>
+
+    {% if st.allowedNext is not empty %}
+        <footer class="odetail__actions">
+            {% if st.value == 'pending' %}
+                <form method="post" action="{{ path('pro_order_status', {id: order.id}) }}" class="accept">
+                    <input type="hidden" name="_token" value="{{ csrf_token('pro') }}">
+                    <input type="hidden" name="to" value="preparing">
+                    <label for="prep">Temps de préparation</label>
+                    <div class="accept__row">
+                        <select name="prep" id="prep">
+                            {% for m in prepChoices %}<option value="{{ m }}" {{ m == 20 ? 'selected' }}>{{ m }} min</option>{% endfor %}
+                        </select>
+                        <button class="btn">Accepter la commande</button>
+                    </div>
+                </form>
+            {% elseif st.value == 'preparing' %}
+                <form method="post" action="{{ path('pro_order_status', {id: order.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('pro') }}"><input type="hidden" name="to" value="ready">
+                    <button class="btn">Marquer comme prête</button>
+                </form>
+            {% elseif st.value == 'ready' %}
+                <form method="post" action="{{ path('pro_order_status', {id: order.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('pro') }}"><input type="hidden" name="to" value="completed">
+                    <button class="btn">Commande remise · terminer</button>
+                </form>
+            {% endif %}
+            {% if st.value in ['pending', 'preparing'] %}
+                <form method="post" action="{{ path('pro_order_status', {id: order.id}) }}" onsubmit="return confirm('Refuser cette commande ? Le client en sera informé.');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('pro') }}"><input type="hidden" name="to" value="rejected">
+                    <button class="btn btn--danger">Refuser</button>
+                </form>
+            {% endif %}
+        </footer>
+    {% endif %}
+</article>
