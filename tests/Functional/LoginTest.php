@@ -2,7 +2,7 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\User;
+use App\Identity\Domain\User;
 
 /** Régression : la connexion par le vrai formulaire (avec jeton CSRF) doit fonctionner sans JavaScript. */
 final class LoginTest extends DatabaseWebTestCase

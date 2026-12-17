@@ -2,9 +2,9 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Order;
-use App\Entity\Product;
-use App\Entity\Restaurant;
+use App\Ordering\Domain\Order;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
 use App\Tests\Functional\DatabaseWebTestCase;
 
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Entity;
+namespace App\Catalog\Domain;
 
 /** R-11 : il existe 4 rubriques. */
 enum ProductCategory: string

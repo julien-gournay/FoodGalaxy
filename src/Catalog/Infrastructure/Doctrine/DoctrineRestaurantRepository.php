@@ -1,24 +1,22 @@
 <?php
 
-namespace App\Repository;
+namespace App\Catalog\Infrastructure\Doctrine;
 
-use App\Entity\Restaurant;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use App\Catalog\Domain\Restaurant;
+use App\Catalog\Domain\RestaurantRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
-/** @extends ServiceEntityRepository<Restaurant> */
-class RestaurantRepository extends ServiceEntityRepository
+final class DoctrineRestaurantRepository implements RestaurantRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
-        parent::__construct($registry, Restaurant::class);
     }
 
-    /**
-     * R-06 : le client ne voit que les restaurants ouverts.
-     *
-     * @return list<Restaurant>
-     */
+    public function findAllByName(): array
+    {
+        return $this->em->getRepository(Restaurant::class)->findBy([], ['name' => 'ASC']);
+    }
+
     public function findOpen(?string $cuisine = null, ?\DateTimeImmutable $now = null): array
     {
         $now ??= new \DateTimeImmutable();
@@ -28,8 +26,14 @@ class RestaurantRepository extends ServiceEntityRepository
         }
 
         return array_values(array_filter(
-            $this->findBy($criteria, ['name' => 'ASC']),
+            $this->em->getRepository(Restaurant::class)->findBy($criteria, ['name' => 'ASC']),
             fn (Restaurant $r) => $r->isOpenAt($now), // horaires d'ouverture
         ));
+    }
+
+    public function save(Restaurant $restaurant): void
+    {
+        $this->em->persist($restaurant);
+        $this->em->flush();
     }
 }

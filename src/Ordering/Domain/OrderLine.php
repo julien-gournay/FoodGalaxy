@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Entity;
+namespace App\Ordering\Domain;
 
+use App\Catalog\Domain\Product;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

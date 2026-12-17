@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Order;
-use App\Entity\User;
+use App\Ordering\Domain\Order;
+use App\Identity\Domain\User;
 
 /** US-09 : Consulter les commandes de mon restaurant (R-18) */
 final class Us09ConsulterLesCommandesDeMonRestaurantTest extends AcceptanceTestCase

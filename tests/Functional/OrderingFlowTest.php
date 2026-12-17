@@ -2,8 +2,8 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\Order;
-use App\Entity\User;
+use App\Ordering\Domain\Order;
+use App\Identity\Domain\User;
 
 final class OrderingFlowTest extends DatabaseWebTestCase
 {
@@ -96,7 +96,7 @@ final class OrderingFlowTest extends DatabaseWebTestCase
         self::assertSelectorTextContains('body', '24,00');
 
         // le prix change ensuite : la commande passée ne bouge pas (R-16)
-        $p = $this->em->getRepository(\App\Entity\Product::class)->find($p->getId());
+        $p = $this->em->getRepository(\App\Catalog\Domain\Product::class)->find($p->getId());
         $p->setPriceCents(2000);
         $this->save();
         $this->client->request('GET', '/mes-commandes');
@@ -150,7 +150,7 @@ final class OrderingFlowTest extends DatabaseWebTestCase
 
     private function csrf(): string
     {
-        $this->client->request('GET', '/restaurants/' . $this->em->getRepository(\App\Entity\Restaurant::class)->findOneBy([])->getId());
+        $this->client->request('GET', '/restaurants/' . $this->em->getRepository(\App\Catalog\Domain\Restaurant::class)->findOneBy([])->getId());
 
         return $this->client->getCrawler()->filter('input[name=_token]')->first()->attr('value');
     }

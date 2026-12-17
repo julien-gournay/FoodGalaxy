@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Controller;
+namespace App\Catalog\UI\Http;
 
-use App\Entity\Restaurant;
-use App\Entity\User;
-use App\Repository\OrderRepository;
-use App\Repository\RestaurantRepository;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
+use App\Ordering\Domain\OrderRepository;
+use App\Catalog\Domain\RestaurantRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

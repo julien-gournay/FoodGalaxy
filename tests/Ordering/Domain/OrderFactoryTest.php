@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\Domain;
+namespace App\Tests\Ordering\Domain;
 
-use App\Domain\OrderFactory;
-use App\Domain\OrderRefused;
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Ordering\Domain\OrderFactory;
+use App\Ordering\Domain\OrderRefused;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use PHPUnit\Framework\TestCase;
 
 /** Règles R-05, R-12, R-13, R-14, R-15, R-16 (US-13). */

@@ -2,7 +2,7 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Restaurant;
+use App\Catalog\Domain\Restaurant;
 
 /** US-04 : Ouvrir ou fermer mon établissement (R-04, R-05) */
 final class Us04OuvrirOuFermerMonEtablissementTest extends AcceptanceTestCase

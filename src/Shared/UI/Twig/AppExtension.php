@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Twig;
+namespace App\Shared\UI\Twig;
 
-use App\Entity\Restaurant;
-use App\Entity\User;
-use App\Repository\OrderRepository;
-use App\Service\CartService;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
+use App\Ordering\Domain\OrderRepository;
+use App\Ordering\Application\CartService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;

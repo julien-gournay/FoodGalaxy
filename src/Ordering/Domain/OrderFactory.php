@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Domain;
+namespace App\Ordering\Domain;
 
-use App\Entity\Order;
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 
 /** Valide un panier et le transforme en commande (US-13). Aucune dépendance à Doctrine ni à la session. */
 final class OrderFactory

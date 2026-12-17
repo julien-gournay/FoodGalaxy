@@ -1,16 +1,25 @@
 <?php
 
-namespace App\Repository;
+namespace App\Identity\Infrastructure\Doctrine;
 
-use App\Entity\User;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use App\Identity\Domain\User;
+use App\Identity\Domain\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
-/** @extends ServiceEntityRepository<User> */
-class UserRepository extends ServiceEntityRepository
+final class DoctrineUserRepository implements UserRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
-        parent::__construct($registry, User::class);
+    }
+
+    public function findOneByEmail(string $email): ?User
+    {
+        return $this->em->getRepository(User::class)->findOneBy(['email' => mb_strtolower(trim($email))]);
+    }
+
+    public function save(User $user): void
+    {
+        $this->em->persist($user);
+        $this->em->flush();
     }
 }

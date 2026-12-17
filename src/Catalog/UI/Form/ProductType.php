@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Form;
+namespace App\Catalog\UI\Form;
 
-use App\Entity\Product;
-use App\Entity\ProductCategory;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductCategory;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;

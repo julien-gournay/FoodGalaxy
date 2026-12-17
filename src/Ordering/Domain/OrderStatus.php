@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Entity;
+namespace App\Ordering\Domain;
 
 /**
  * Cycle de vie d'une commande côté restaurant.

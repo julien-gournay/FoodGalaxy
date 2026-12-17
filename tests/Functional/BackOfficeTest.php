@@ -2,9 +2,9 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 
 final class BackOfficeTest extends DatabaseWebTestCase
 {

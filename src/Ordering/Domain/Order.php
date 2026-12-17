@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Entity;
+namespace App\Ordering\Domain;
 
-use App\Repository\OrderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use App\Domain\InvalidTransition;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: OrderRepository::class)]
+#[ORM\Entity]
 #[ORM\Table(name: 'customer_order')]
 class Order
 {

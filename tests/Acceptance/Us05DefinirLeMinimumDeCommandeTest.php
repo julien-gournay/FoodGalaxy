@@ -2,7 +2,7 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Restaurant;
+use App\Catalog\Domain\Restaurant;
 
 /** US-05 : Définir le minimum de commande (R-07) */
 final class Us05DefinirLeMinimumDeCommandeTest extends AcceptanceTestCase

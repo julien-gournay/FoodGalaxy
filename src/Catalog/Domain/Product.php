@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Entity;
+namespace App\Catalog\Domain;
 
-use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ORM\Entity(repositoryClass: ProductRepository::class)]
+#[ORM\Entity]
 class Product
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

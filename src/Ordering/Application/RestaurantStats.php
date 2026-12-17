@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Service;
+namespace App\Ordering\Application;
 
-use App\Entity\Order;
-use App\Entity\OrderStatus;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
 
 /**
  * Indicateurs du tableau de bord restaurateur. Travaille sur une liste de commandes déjà chargées

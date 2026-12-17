@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain;
+namespace App\Ordering\Domain;
 
 /** Une commande (ou un ajout au panier) refusé par une règle métier. */
 final class OrderRefused extends \DomainException

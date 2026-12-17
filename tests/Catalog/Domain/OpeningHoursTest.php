@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\Domain;
+namespace App\Tests\Catalog\Domain;
 
-use App\Domain\OrderFactory;
-use App\Domain\OrderRefused;
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Ordering\Domain\OrderFactory;
+use App\Ordering\Domain\OrderRefused;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use PHPUnit\Framework\TestCase;
 
 /** R-04 / R-05 : l'interrupteur ET les horaires décident si on peut commander. */

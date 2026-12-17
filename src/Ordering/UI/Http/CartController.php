@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Controller;
+namespace App\Ordering\UI\Http;
 
-use App\Domain\OrderRefused;
-use App\Entity\Product;
-use App\Service\CartService;
+use App\Ordering\Domain\OrderRefused;
+use App\Catalog\Domain\Product;
+use App\Ordering\Application\CartService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

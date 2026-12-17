@@ -1,16 +1,25 @@
 <?php
 
-namespace App\Repository;
+namespace App\Catalog\Infrastructure\Doctrine;
 
-use App\Entity\Product;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Persistence\ManagerRegistry;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductRepository;
+use Doctrine\ORM\EntityManagerInterface;
 
-/** @extends ServiceEntityRepository<Product> */
-class ProductRepository extends ServiceEntityRepository
+final class DoctrineProductRepository implements ProductRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
-        parent::__construct($registry, Product::class);
+    }
+
+    public function find(int $id): ?Product
+    {
+        return $this->em->getRepository(Product::class)->find($id);
+    }
+
+    public function save(Product $product): void
+    {
+        $this->em->persist($product);
+        $this->em->flush();
     }
 }

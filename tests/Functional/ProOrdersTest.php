@@ -2,10 +2,10 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\Order;
-use App\Entity\OrderStatus;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 
 /** Traitement des commandes par le restaurateur (US-09, R-18). */
 final class ProOrdersTest extends DatabaseWebTestCase

@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Product;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Identity\Domain\User;
 
 /** US-12 : Constituer mon panier (R-13) */
 final class Us12ConstituerMonPanierTest extends AcceptanceTestCase

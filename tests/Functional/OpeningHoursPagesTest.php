@@ -2,7 +2,7 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\Restaurant;
+use App\Catalog\Domain\Restaurant;
 
 final class OpeningHoursPagesTest extends DatabaseWebTestCase
 {

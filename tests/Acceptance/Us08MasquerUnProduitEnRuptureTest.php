@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Product;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Identity\Domain\User;
 
 /** US-08 : Masquer un produit en rupture (R-12) */
 final class Us08MasquerUnProduitEnRuptureTest extends AcceptanceTestCase

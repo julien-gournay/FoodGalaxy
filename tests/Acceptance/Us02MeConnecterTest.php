@@ -2,7 +2,7 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\User;
+use App\Identity\Domain\User;
 
 /** US-02 : Me connecter */
 final class Us02MeConnecterTest extends AcceptanceTestCase

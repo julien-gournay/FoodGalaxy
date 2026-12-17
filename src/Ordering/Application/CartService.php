@@ -1,20 +1,17 @@
 <?php
 
-namespace App\Service;
+namespace App\Ordering\Application;
 
-use App\Domain\OrderRefused;
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Repository\ProductRepository;
-use Symfony\Component\HttpFoundation\RequestStack;
+use App\Ordering\Domain\OrderRefused;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Catalog\Domain\ProductRepository;
 
 /** Panier stocké en session : un seul restaurant à la fois (R-13). */
 class CartService
 {
-    private const KEY = 'cart';
-
     public function __construct(
-        private readonly RequestStack $requests,
+        private readonly CartStorage $storage,
         private readonly ProductRepository $products,
     ) {
     }
@@ -56,7 +53,7 @@ class CartService
 
     public function clear(): void
     {
-        $this->requests->getSession()->remove(self::KEY);
+        $this->storage->clear();
     }
 
     /**
@@ -66,7 +63,7 @@ class CartService
     {
         $items = [];
         foreach ($this->read()['items'] as $id => $quantity) {
-            $product = $this->products->find($id);
+            $product = $this->products->find((int) $id);
             if ($product) {
                 $items[] = ['product' => $product, 'quantity' => $quantity];
             }
@@ -95,18 +92,12 @@ class CartService
     /** @return array{restaurant: ?int, items: array<int, int>} */
     private function read(): array
     {
-        $session = $this->requests->getSession();
-
-        return $session->get(self::KEY, ['restaurant' => null, 'items' => []]);
+        return $this->storage->read();
     }
 
+    /** @param array{restaurant: ?int, items: array<int, int>} $data */
     private function write(array $data): void
     {
-        $session = $this->requests->getSession();
-        if ($data['items']) {
-            $session->set(self::KEY, $data);
-        } else {
-            $session->remove(self::KEY);
-        }
+        $this->storage->write($data);
     }
 }

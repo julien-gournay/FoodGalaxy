@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 
 /** US-03 : Créer un restaurant (admin) — R-01, R-02 */

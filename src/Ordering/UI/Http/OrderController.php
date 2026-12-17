@@ -1,14 +1,12 @@
 <?php
 
-namespace App\Controller;
+namespace App\Ordering\UI\Http;
 
-use App\Domain\OrderFactory;
-use App\Domain\OrderRefused;
-use App\Entity\Order;
-use App\Entity\User;
-use App\Repository\OrderRepository;
-use App\Service\CartService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Ordering\Application\PlaceOrder;
+use App\Ordering\Domain\OrderRefused;
+use App\Ordering\Domain\Order;
+use App\Identity\Domain\User;
+use App\Ordering\Domain\OrderRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,27 +22,20 @@ final class OrderController extends AbstractController
     #[Route('/commande/valider', name: 'order_validate', methods: ['POST'])]
     public function validate(
         Request $request,
-        CartService $cart,
-        OrderFactory $factory,
-        EntityManagerInterface $em,
+        PlaceOrder $placeOrder,
         #[CurrentUser] User $customer,
     ): Response {
         if (!$this->isCsrfTokenValid('cart', $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException();
         }
 
-        $restaurant = $cart->getRestaurant();
         try {
-            $order = $factory->create($customer, $restaurant ?? throw OrderRefused::emptyCart(), $cart->getItems(), null, $request->request->getString('note'));
+            $order = $placeOrder($customer, $request->request->getString('note'));
         } catch (OrderRefused $e) {
             $this->addFlash('error', $e->getMessage());
 
             return $this->redirectToRoute('cart_show');
         }
-
-        $em->persist($order);
-        $em->flush();
-        $cart->clear();
 
         return $this->redirectToRoute('order_show', ['id' => $order->getId()]);
     }

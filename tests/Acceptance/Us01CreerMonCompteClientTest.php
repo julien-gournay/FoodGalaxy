@@ -2,7 +2,7 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\User;
+use App\Identity\Domain\User;
 
 /** US-01 : Créer mon compte client (R-03) */
 final class Us01CreerMonCompteClientTest extends AcceptanceTestCase

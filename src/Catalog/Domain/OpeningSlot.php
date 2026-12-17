@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Entity;
+namespace App\Catalog\Domain;
 
 use Doctrine\ORM\Mapping as ORM;
 

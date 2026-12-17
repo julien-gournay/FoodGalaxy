@@ -1,13 +1,13 @@
 <?php
 
-namespace App\DataFixtures;
+namespace App\Shared\Infrastructure\DataFixtures;
 
-use App\Entity\Order;
-use App\Entity\OrderStatus;
-use App\Entity\Product;
-use App\Entity\ProductCategory as C;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductCategory as C;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;

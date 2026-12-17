@@ -2,9 +2,9 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 
 /** US-13 : Valider ma commande (R-05, R-07, R-12, R-14, R-15, R-16) */
 final class Us13ValiderMaCommandeTest extends AcceptanceTestCase

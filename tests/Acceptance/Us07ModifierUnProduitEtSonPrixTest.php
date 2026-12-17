@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Product;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Identity\Domain\User;
 
 /** US-07 : Modifier un produit et son prix (R-10, R-16) */
 final class Us07ModifierUnProduitEtSonPrixTest extends AcceptanceTestCase

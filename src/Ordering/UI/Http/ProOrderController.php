@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Controller;
+namespace App\Ordering\UI\Http;
 
-use App\Domain\InvalidTransition;
-use App\Entity\Order;
-use App\Entity\OrderStatus;
-use App\Entity\Restaurant;
-use App\Entity\User;
-use App\Repository\OrderRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Ordering\Application\ChangeOrderStatus;
+use App\Ordering\Domain\InvalidTransition;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
+use App\Ordering\Domain\OrderRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,7 +26,7 @@ final class ProOrderController extends AbstractController
         'done' => ['label' => 'Historique', 'statuses' => [OrderStatus::Completed, OrderStatus::Rejected]],
     ];
 
-    public function __construct(private readonly OrderRepository $orders, private readonly EntityManagerInterface $em)
+    public function __construct(private readonly OrderRepository $orders, private readonly ChangeOrderStatus $changeStatus)
     {
     }
 
@@ -49,7 +49,7 @@ final class ProOrderController extends AbstractController
     public function counter(#[CurrentUser] User $user): JsonResponse
     {
         $restaurant = $this->restaurantOf($user);
-        $pending = $this->orders->findBy(['restaurant' => $restaurant, 'status' => OrderStatus::Pending], ['id' => 'DESC']);
+        $pending = $this->orders->findPending($restaurant);
 
         return new JsonResponse(['pending' => count($pending), 'latest' => $pending[0]?->getId()]);
     }
@@ -79,8 +79,7 @@ final class ProOrderController extends AbstractController
             if ($to === null) {
                 throw new \DomainException('Statut inconnu.');
             }
-            $order->transitionTo($to, new \DateTimeImmutable(), $request->request->getInt('prep') ?: null);
-            $this->em->flush();
+            ($this->changeStatus)($order, $to, $request->request->getInt('prep') ?: null);
             $this->addFlash('success', sprintf('Commande n°%d : %s', $order->getId(), mb_strtolower($to->label())));
         } catch (InvalidTransition|\DomainException $e) {
             $this->addFlash('error', $e->getMessage());

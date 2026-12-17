@@ -1,8 +1,6 @@
 <?php
 
-namespace App\Domain;
-
-use App\Entity\OrderStatus;
+namespace App\Ordering\Domain;
 
 /** Changement de statut interdit par le cycle de vie de la commande. */
 final class InvalidTransition extends \DomainException

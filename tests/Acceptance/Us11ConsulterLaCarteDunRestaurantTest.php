@@ -2,7 +2,7 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\ProductCategory;
+use App\Catalog\Domain\ProductCategory;
 
 /** US-11 : Consulter la carte d'un restaurant (R-10, R-12) */
 final class Us11ConsulterLaCarteDunRestaurantTest extends AcceptanceTestCase

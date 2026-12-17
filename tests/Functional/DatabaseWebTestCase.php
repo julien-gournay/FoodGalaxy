@@ -2,10 +2,10 @@
 
 namespace App\Tests\Functional;
 
-use App\Entity\Product;
-use App\Entity\ProductCategory;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductCategory;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;

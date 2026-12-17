@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Controller;
+namespace App\Identity\UI\Http;
 
-use App\Entity\User;
-use App\Form\RegistrationType;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Identity\Application\RegisterAccount;
+use App\Identity\Domain\User;
+use App\Identity\UI\Form\RegistrationType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
@@ -39,8 +38,7 @@ final class SecurityController extends AbstractController
     #[Route('/inscription', name: 'app_register')]
     public function register(
         Request $request,
-        EntityManagerInterface $em,
-        UserPasswordHasherInterface $hasher,
+        RegisterAccount $registerAccount,
         Security $security,
     ): Response {
         if ($this->getUser()) {
@@ -52,10 +50,7 @@ final class SecurityController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setRoles([User::ROLE_CUSTOMER]);
-            $user->setPassword($hasher->hashPassword($user, $form->get('plainPassword')->getData()));
-            $em->persist($user);
-            $em->flush();
+            $registerAccount->registerCustomer($user, $form->get('plainPassword')->getData());
 
             $this->addFlash('success', 'Bienvenue à bord, ' . $user->getFirstName() . ' !');
 

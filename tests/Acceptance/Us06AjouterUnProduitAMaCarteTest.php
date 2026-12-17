@@ -2,8 +2,8 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Product;
-use App\Entity\ProductCategory;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductCategory;
 
 /** US-06 : Ajouter un produit à ma carte (R-08, R-09, R-10, R-11) */
 final class Us06AjouterUnProduitAMaCarteTest extends AcceptanceTestCase
@@ -97,7 +97,7 @@ final class Us06AjouterUnProduitAMaCarteTest extends AcceptanceTestCase
 
         // Et il ne peut pas modifier le produit d'un autre.
         $this->em->clear();
-        $autre2 = $this->em->getRepository(\App\Entity\Restaurant::class)->findOneBy(['name' => 'Autre']);
+        $autre2 = $this->em->getRepository(\App\Catalog\Domain\Restaurant::class)->findOneBy(['name' => 'Autre']);
         $produitAutre = $this->makeProduct($autre2, 'Plat voisin', 1000);
         $this->save();
         $this->client->request('GET', '/pro/produits/' . $produitAutre->getId() . '/modifier');

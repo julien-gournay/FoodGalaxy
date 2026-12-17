@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\Domain;
+namespace App\Tests\Ordering\Domain;
 
-use App\Domain\InvalidTransition;
-use App\Entity\Order;
-use App\Entity\OrderStatus;
-use App\Entity\Restaurant;
-use App\Entity\User;
+use App\Ordering\Domain\InvalidTransition;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
 use PHPUnit\Framework\TestCase;
 
 /** Cycle de vie d'une commande côté restaurant. */

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Entity;
+namespace App\Catalog\Domain;
 
-use App\Repository\RestaurantRepository;
+use App\Identity\Domain\User;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ORM\Entity(repositoryClass: RestaurantRepository::class)]
+#[ORM\Entity]
 class Restaurant
 {
     /** Types de cuisine proposés => emoji "planète" (affichage). */
@@ -61,7 +61,7 @@ class Restaurant
     private ?string $image = null;
 
     /** R-01 / R-02 : un restaurateur = un seul restaurant, créé par un admin. */
-    #[ORM\OneToOne(inversedBy: 'restaurant', targetEntity: User::class)]
+    #[ORM\OneToOne(inversedBy: 'restaurant', targetEntity: User::class, cascade: ['persist'])]
     #[ORM\JoinColumn(nullable: false, unique: true)]
     private ?User $owner = null;
 

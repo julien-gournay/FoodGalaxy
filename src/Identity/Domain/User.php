@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Entity;
+namespace App\Identity\Domain;
 
-use App\Repository\UserRepository;
+use App\Catalog\Domain\Restaurant;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\Entity]
 #[ORM\Table(name: 'app_user')]
 #[UniqueEntity(fields: ['email'], message: 'Cet e-mail est déjà utilisé.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface

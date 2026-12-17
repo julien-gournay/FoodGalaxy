@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Form;
+namespace App\Catalog\UI\Form;
 
-use App\Entity\Restaurant;
+use App\Catalog\Domain\Restaurant;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;

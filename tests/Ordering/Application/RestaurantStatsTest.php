@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Tests\Domain;
+namespace App\Tests\Ordering\Application;
 
-use App\Entity\Order;
-use App\Entity\OrderStatus;
-use App\Entity\Product;
-use App\Entity\Restaurant;
-use App\Entity\User;
-use App\Service\RestaurantStats;
+use App\Ordering\Domain\Order;
+use App\Ordering\Domain\OrderStatus;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\Restaurant;
+use App\Identity\Domain\User;
+use App\Ordering\Application\RestaurantStats;
 use PHPUnit\Framework\TestCase;
 
 final class RestaurantStatsTest extends TestCase

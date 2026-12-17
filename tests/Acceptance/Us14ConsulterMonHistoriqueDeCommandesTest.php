@@ -2,9 +2,9 @@
 
 namespace App\Tests\Acceptance;
 
-use App\Entity\Order;
-use App\Entity\Product;
-use App\Entity\User;
+use App\Ordering\Domain\Order;
+use App\Catalog\Domain\Product;
+use App\Identity\Domain\User;
 
 /** US-14 : Consulter mon historique de commandes (R-16, R-17) */
 final class Us14ConsulterMonHistoriqueDeCommandesTest extends AcceptanceTestCase

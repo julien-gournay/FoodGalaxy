@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\Domain;
+namespace App\Tests\Catalog\Domain;
 
-use App\Entity\Product;
-use App\Entity\ProductCategory;
-use App\Entity\Restaurant;
+use App\Catalog\Domain\Product;
+use App\Catalog\Domain\ProductCategory;
+use App\Catalog\Domain\Restaurant;
 use PHPUnit\Framework\TestCase;
 
 /** R-11 / R-12 : la carte est groupée par rubrique et masque les produits en rupture. */
