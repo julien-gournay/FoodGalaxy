@@ -1,4 +1,3 @@
-
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
@@ -12,5 +11,33 @@
 ###> phpunit/phpunit ###
 /phpunit.xml
 /.phpunit.cache/
+.phpunit.result.cache
 ###< phpunit/phpunit ###
-public/img/uploads/*
+
+###> FoodGalaxy ###
+# Photos envoyées par les restaurateurs (on garde seulement le dossier)
+/public/img/uploads/*
+!/public/img/uploads/.gitignore
+
+# Bases SQLite locales (dev / test) et leurs journaux
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+###< FoodGalaxy ###
+
+###> IDE / OS ###
+/.idea/
+/.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+###< IDE / OS ###
+
+###> Fichiers temporaires ###
+*.log
+*.tmp
+/npm-debug.log
+###< Fichiers temporaires ###

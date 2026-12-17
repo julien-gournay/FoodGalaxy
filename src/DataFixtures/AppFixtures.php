@@ -30,6 +30,20 @@ class AppFixtures extends Fixture
         'Chirashi saumon' => 'bowl',
         'Mochi glacé' => 'dessert',
         'Cheese Galaxy' => 'cheeseburger',
+        'Salade grecque' => 'salade',
+        'Bowl vitalité' => 'bowl',
+        'Cookie tout chocolat' => 'dessert',
+        'Fondant au chocolat' => 'gateau',
+        'Spaghetti alla carbonara' => 'italienne',
+        'Burger Supernova' => 'cheeseburger',
+        'Burger Comète' => 'burger-cat',
+        'Poulet tikka masala' => 'indienne',
+        'Assiette mezzé' => 'libanaise',
+        'Tacos al pastor' => 'mexicaine',
+        'Buddha bowl' => 'vegetarienne',
+        'Ramen tonkotsu' => 'ramen',
+        'Saumon grillé' => 'saumon',
+        'Entrecôte frites' => 'steak',
     ];
 
     private const COVERS = ['bistrot' => 'bistrot', 'pizza' => 'pizza', 'sushi' => 'sushi', 'burger' => 'burger'];
@@ -69,6 +83,62 @@ class AppFixtures extends Fixture
             ['Burger Nébuleuse', 'Burger', '3 rue de Gerland, 69007 Lyon', 1000, false, 'burger@foodgalaxy.test', 'Durand', 'Léa', [
                 ['Cheese Galaxy', 'Steak, cheddar, oignons confits', 1290, C::Main],
             ]],
+            ['Trattoria Andromède', 'Italienne', '9 rue de la République, 69002 Lyon', 1800, true, 'trattoria@foodgalaxy.test', 'Conti', 'Marco', [
+                ['Burrata crémeuse', 'Tomates confites, roquette', 920, C::Starter],
+                ['Spaghetti alla carbonara', 'Guanciale, pecorino, œuf', 1450, C::Main],
+                ['Lasagnes maison', 'Bœuf mijoté, béchamel, parmesan', 1490, C::Main],
+                ['Panna cotta', 'Coulis de fruits rouges', 650, C::Dessert],
+                ['San Pellegrino', '50 cl', 380, C::Drink],
+            ]],
+            ['Tikka Saturne', 'Indienne', '18 rue Paul Bert, 69003 Lyon', 1800, true, 'tikka@foodgalaxy.test', 'Sharma', 'Priya', [
+                ['Samoussas légumes', '3 pièces, chutney menthe', 550, C::Starter],
+                ['Poulet tikka masala', 'Sauce tomate crémeuse, riz basmati', 1590, C::Main],
+                ['Dal tadka', 'Lentilles, épices douces, naan', 1290, C::Main],
+                ['Gulab jamun', '3 pièces', 520, C::Dessert],
+                ['Lassi mangue', '33 cl', 420, C::Drink],
+            ]],
+            ['Mezzé Orion', 'Libanaise', '6 place Bellecour, 69002 Lyon', 1500, true, 'mezze@foodgalaxy.test', 'Haddad', 'Karim', [
+                ['Houmous & pain pita', 'Pois chiches, tahini, huile d\'olive', 600, C::Starter],
+                ['Assiette mezzé', 'Houmous, taboulé, falafels, moutabal', 1590, C::Main],
+                ['Chawarma poulet', 'Galette, ail, pickles', 1190, C::Main],
+                ['Baklava', '4 pièces', 580, C::Dessert],
+                ['Jus de grenade', '25 cl', 400, C::Drink],
+            ]],
+            ['Tacos Cosmos', 'Mexicaine', '22 rue Mercière, 69002 Lyon', 1400, true, 'tacos@foodgalaxy.test', 'Garcia', 'Diego', [
+                ['Guacamole & nachos', 'Avocat frais, citron vert', 690, C::Starter],
+                ['Tacos al pastor', '3 tacos, porc mariné, ananas', 1290, C::Main],
+                ['Burrito poulet', 'Riz, haricots, fromage, salsa', 1350, C::Main],
+                ['Churros', 'Sauce chocolat', 550, C::Dessert],
+                ['Limonade citron vert', '33 cl', 380, C::Drink],
+            ]],
+            ['Green Nova', 'Végétarienne', '14 rue de Condé, 69002 Lyon', 1300, true, 'green@foodgalaxy.test', 'Lefèvre', 'Inès', [
+                ['Salade grecque', 'Feta, olives, concombre', 790, C::Starter],
+                ['Buddha bowl', 'Quinoa, patate douce, pois chiches, avocat', 1390, C::Main],
+                ['Bowl vitalité', 'Riz complet, légumes rôtis, houmous', 1290, C::Main],
+                ['Cookie tout chocolat', 'Pépites de chocolat noir', 350, C::Dessert],
+                ['Smoothie vert', 'Épinards, pomme, gingembre', 480, C::Drink],
+            ]],
+            ['Burger Supernova', 'Burger', '31 rue Sainte-Catherine, 69001 Lyon', 1200, true, 'supernova@foodgalaxy.test', 'Moreau', 'Théo', [
+                ['Frites cheddar', 'Sauce maison', 490, C::Starter],
+                ['Burger Supernova', 'Double steak, bacon, cheddar, sauce BBQ', 1490, C::Main],
+                ['Burger Comète', 'Poulet croustillant, salade, mayonnaise', 1290, C::Main],
+                ['Fondant au chocolat', 'Cœur coulant', 590, C::Dessert],
+                ['Milkshake vanille', '40 cl', 520, C::Drink],
+            ]],
+            ['Brasserie Voie Lactée', 'Française', '2 quai Saint-Antoine, 69002 Lyon', 2500, true, 'brasserie@foodgalaxy.test', 'Petit', 'Hélène', [
+                ['Soupe à l\'oignon', 'Gratinée au comté', 850, C::Starter],
+                ['Entrecôte frites', '300 g, sauce au poivre', 2190, C::Main],
+                ['Saumon grillé', 'Écrasé de pommes de terre, beurre blanc', 1890, C::Main],
+                ['Crème brûlée', 'Vanille de Madagascar', 720, C::Dessert],
+                ['Bière blonde locale', '33 cl', 480, C::Drink],
+            ]],
+            ['Ramen Pulsar', 'Japonaise', '11 rue Garibaldi, 69006 Lyon', 1800, true, 'ramen@foodgalaxy.test', 'Sato', 'Kenji', [
+                ['Gyozas poulet', '6 pièces', 650, C::Starter],
+                ['Ramen tonkotsu', 'Bouillon de porc, chashu, œuf mariné', 1590, C::Main],
+                ['Bowl poulet teriyaki', 'Riz, légumes, sauce teriyaki', 1390, C::Main],
+                ['Dorayaki', 'Pâte de haricots rouges', 480, C::Dessert],
+                ['Ramune', '20 cl', 390, C::Drink],
+            ]],
         ];
 
         $built = [];
@@ -77,7 +147,7 @@ class AppFixtures extends Fixture
             $restaurant = (new Restaurant())
                 ->setName($name)->setCuisineType($cuisine)->setAddress($address)
                 ->setMinimumOrderCents($min)->setOpen($open)->setOwner($owner)
-                ->setImage('photos/' . self::COVERS[strstr($email, '@', true)] . '.jpg');
+                ->setImage((self::COVERS[strstr($email, '@', true)] ?? null) ? 'photos/' . self::COVERS[strstr($email, '@', true)] . '.jpg' : null);
             $manager->persist($restaurant);
             // Horaires larges pour que la démo reste ouverte toute la journée, 7 j/7 (modifiables dans l'espace pro).
             $restaurant->setSchedule(array_map(
